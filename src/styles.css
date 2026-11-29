@@ -1,0 +1,171 @@
+:root {
+  --bg: #0b1016;
+  --panel: #141b24;
+  --panel-2: #1a2330;
+  --line: #2c3848;
+  --text: #e8eef6;
+  --muted: #8b9bb0;
+  --accent: #5eead4;
+  --accent-text: #06211c;
+  --ok: #7ee0b3;
+  --critical: #ff6b86;
+  --high: #ff8a4c;
+  --medium: #f0b429;
+  --low: #7eb6ff;
+  color-scheme: dark;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 460px at 6% -12%, #10261f 0%, transparent 58%),
+    radial-gradient(700px 380px at 100% 0%, #1a1528 0%, transparent 52%),
+    var(--bg);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.mono, code, pre, textarea { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; }
+.hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 22px; }
+.brand { display: flex; gap: 14px; align-items: center; max-width: 780px; }
+.logo {
+  width: 56px; height: 56px; border-radius: 16px; flex: none;
+  background: #1a2230; border: 1px solid #2a4a44;
+  display: grid; place-items: center;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-family: "Source Serif 4", Georgia, serif;
+}
+h1 { margin: 0; font-size: 1.85rem; letter-spacing: -0.03em; }
+h2 { margin: 0; font-size: 1.02rem; }
+.tagline { margin: 6px 0 0; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; color: var(--muted); background: var(--panel); }
+.badge.link { color: var(--accent); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.panel-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 10px; }
+
+.form .intro { margin: 0 0 4px; }
+.form label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 8px; }
+.form textarea {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  line-height: 1.45;
+  resize: vertical;
+  min-height: 220px;
+}
+.form textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.form-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { border-radius: 11px; border: 1px solid var(--line); background: var(--panel-2); padding: 9px 14px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #4a5a6c; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: #99f6e4; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 0.82rem; padding: 6px 10px; border-radius: 999px; color: var(--muted); }
+.chip.active { color: var(--accent-text); background: var(--accent); border-color: #99f6e4; }
+
+.banner {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #1c2418;
+  border: 1px solid #3d4a2a;
+  color: #d5e6c8;
+}
+.banner.error { background: #2a1218; border-color: #5c2430; color: #ffb3c0; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; margin-top: 16px; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+.score-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.score-number {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 88px;
+  text-align: center;
+}
+.score-label { margin: 0 0 4px; font-weight: 600; text-transform: capitalize; }
+.band-low .score-number, .band-low .score-label { color: var(--ok); }
+.band-medium .score-number, .band-medium .score-label { color: var(--medium); }
+.band-high .score-number, .band-high .score-label { color: var(--critical); }
+
+.explanation {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  background: #0e141c;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.issues { margin-top: 16px; }
+.issues h3 { margin: 0 0 6px; font-size: 0.9rem; }
+.issues ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.issues li { margin: 0 0 4px; }
+
+.findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.finding {
+  text-align: left;
+  width: 100%;
+  border-left: 3px solid var(--line);
+  padding: 12px;
+  background: var(--panel-2);
+  border-radius: 0 12px 12px 0;
+}
+.finding h3 { margin: 0 0 4px; font-size: 0.98rem; }
+.finding p { margin: 0 0 8px; }
+.finding .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.sev-critical { border-left-color: var(--critical); color: var(--critical); }
+.sev-high { border-left-color: var(--high); color: var(--high); }
+.sev-medium { border-left-color: var(--medium); color: var(--medium); }
+.sev-low { border-left-color: var(--low); color: var(--low); }
+.finding.sev-critical, .finding.sev-high, .finding.sev-medium, .finding.sev-low { color: inherit; }
+.evidence {
+  margin: 0;
+  padding: 8px 10px;
+  background: #0e141c;
+  border-radius: 8px;
+  color: #d7e0ea;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+
+.fineprint { margin-top: 22px; color: var(--muted); font-size: 0.88rem; }
+.fineprint p { margin: 0 0 8px; }
+.fineprint code { font-size: 0.84em; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  h1 { font-size: 1.55rem; }
+}
